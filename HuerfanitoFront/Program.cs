@@ -11,7 +11,7 @@ builder.RootComponents.Add<HeadOutlet>("head::after");
 // URL de tu API
 builder.Services.AddScoped(sp => new HttpClient
 {
-    BaseAddress = new Uri("https://localhost:7262/")
+    BaseAddress = new Uri("https://huerfanito-back-ctgrcmffeugthyh6.canadacentral-01.azurewebsites.net/")
 });
 
 // Repositorio
