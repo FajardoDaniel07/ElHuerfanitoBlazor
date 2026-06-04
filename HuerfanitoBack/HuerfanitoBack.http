@@ -1,0 +1,6 @@
+@HuerfanitoBack_HostAddress = http://localhost:5045
+
+GET {{HuerfanitoBack_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
