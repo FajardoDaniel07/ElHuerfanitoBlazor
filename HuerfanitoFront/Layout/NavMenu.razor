@@ -1,39 +1,66 @@
-﻿<div class="top-row ps-3 navbar navbar-dark">
-    <div class="container-fluid">
-        <a class="navbar-brand" href="">HuerfanitoFront</a>
-        <button title="Navigation menu" class="navbar-toggler" @onclick="ToggleNavMenu">
-            <span class="navbar-toggler-icon"></span>
-        </button>
+﻿<div class="sidebar">
+    <div class="sidebar-brand">
+        <i class="ti ti-paw"></i>
+        <span>El Huerfanito</span>
     </div>
-</div>
 
-<div class="@NavMenuCssClass nav-scrollable" @onclick="ToggleNavMenu">
-    <nav class="nav flex-column">
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="" Match="NavLinkMatch.All">
-                <span class="bi bi-house-door-fill-nav-menu" aria-hidden="true"></span> Home
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="counter">
-                <span class="bi bi-plus-square-fill-nav-menu" aria-hidden="true"></span> Counter
-            </NavLink>
-        </div>
-        <div class="nav-item px-3">
-            <NavLink class="nav-link" href="weather">
-                <span class="bi bi-list-nested-nav-menu" aria-hidden="true"></span> Weather
-            </NavLink>
-        </div>
+    <nav>
+    <NavLink class="nav-item" href="" Match="NavLinkMatch.All">
+        <i class="ti ti-home"></i> Inicio
+    </NavLink>
+    <NavLink class="nav-item" href="tiposmascotas">
+        <i class="ti ti-list"></i> Tipos de mascota
+    </NavLink>
+    <NavLink class="nav-item" href="mascotas">
+        <i class="ti ti-paw"></i> Mascotas
+    </NavLink>
     </nav>
 </div>
 
+<style>
+    .sidebar {
+        width: 220px;
+        height: 100vh;
+        background: #fff;
+        border-right: 0.5px solid rgba(0,0,0,0.1);
+        padding: 1.5rem 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 2rem;
+    }
+
+    .sidebar-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 16px;
+        font-weight: 500;
+        color: #1a1a1a;
+        padding: 0 0.5rem;
+    }
+
+    .sidebar-brand i { font-size: 20px; }
+
+    nav { display: flex; flex-direction: column; gap: 4px; }
+
+    .nav-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 9px 12px;
+        border-radius: 8px;
+        font-size: 14px;
+        color: #555;
+        text-decoration: none;
+        transition: background 0.15s;
+    }
+
+    .nav-item:hover { background: #f4f4f4; color: #1a1a1a; }
+    .nav-item.active { background: #f0f0f0; color: #1a1a1a; font-weight: 500; }
+    .nav-item i { font-size: 17px; }
+</style>
+
 @code {
     private bool collapseNavMenu = true;
-
-    private string? NavMenuCssClass => collapseNavMenu ? "collapse" : null;
-
-    private void ToggleNavMenu()
-    {
-        collapseNavMenu = !collapseNavMenu;
-    }
+    private void ToggleNavMenu() => collapseNavMenu = !collapseNavMenu;
 }

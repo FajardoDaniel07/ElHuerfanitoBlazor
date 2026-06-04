@@ -1,0 +1,175 @@
+﻿@page "/tiposmascotas"
+@using HuerfanitoControlador.Entidades
+@using HuerfanitoFront.Services
+@inject IRepositorio repositorio
+@inject NavigationManager nav
+
+<PageTitle>Tipos de Mascota</PageTitle>
+
+<div class="page-header">
+    <h1>Tipos de mascota</h1>
+    <a href="/tiposmascotas/nuevo" class="btn-primary">
+        <i class="ti ti-plus"></i> Nuevo
+    </a>
+</div>
+
+@if (cargando)
+{
+    <p class="loading-text">Cargando...</p>
+}
+else if (tiposMascota.Count == 0)
+{
+    <p class="empty-text">No hay tipos de mascota registrados.</p>
+}
+else
+{
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th style="width:70px">#</th>
+                    <th>Nombre</th>
+                    <th style="width:180px; text-align:right">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var tipo in tiposMascota)
+                {
+                    <tr>
+                        <td><span class="id-badge">@tipo.Id.ToString("D2")</span></td>
+                        <td>@tipo.Nombre</td>
+                        <td>
+                            <div class="actions">
+                                <a href="/tiposmascotas/editar/@tipo.Id" class="btn-edit">
+                                    <i class="ti ti-edit"></i> Editar
+                                </a>
+                                <button class="btn-delete" @onclick="() => Eliminar(tipo.Id)">
+                                    <i class="ti ti-trash"></i> Eliminar
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 2rem;
+    }
+
+    .page-header h1 {
+        font-size: 22px;
+        font-weight: 500;
+        margin: 0;
+    }
+
+    .btn-primary {
+        background: #1a1a1a;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 8px 18px;
+        font-size: 14px;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        cursor: pointer;
+    }
+
+    .btn-primary:hover { background: #333; color: #fff; }
+
+    .table-card {
+        background: #fff;
+        border: 0.5px solid rgba(0,0,0,0.12);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+    thead th {
+        padding: 12px 16px;
+        text-align: left;
+        font-size: 11px;
+        font-weight: 500;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 0.5px solid rgba(0,0,0,0.1);
+        background: #fafafa;
+    }
+
+    tbody tr { border-bottom: 0.5px solid rgba(0,0,0,0.07); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #fafafa; }
+    tbody td { padding: 14px 16px; }
+
+    .id-badge {
+        font-size: 12px;
+        color: #888;
+        background: #f4f4f4;
+        border-radius: 6px;
+        padding: 2px 8px;
+        font-weight: 500;
+    }
+
+    .actions { display: flex; gap: 8px; justify-content: flex-end; }
+
+    .btn-edit {
+        background: transparent;
+        border: 0.5px solid rgba(0,0,0,0.2);
+        border-radius: 8px;
+        padding: 6px 14px;
+        font-size: 13px;
+        cursor: pointer;
+        color: #1a1a1a;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .btn-edit:hover { background: #f4f4f4; color: #1a1a1a; }
+
+    .btn-delete {
+        background: transparent;
+        border: 0.5px solid rgba(220,53,69,0.4);
+        border-radius: 8px;
+        padding: 6px 14px;
+        font-size: 13px;
+        cursor: pointer;
+        color: #dc3545;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+    }
+
+    .btn-delete:hover { background: #fff0f0; }
+
+    .loading-text, .empty-text { color: #888; font-size: 14px; margin-top: 1rem; }
+</style>
+
+@code {
+    private List<TipoMascota> tiposMascota = new();
+    private bool cargando = true;
+
+    protected override async Task OnInitializedAsync()
+    {
+        tiposMascota = await repositorio.GetAsync<List<TipoMascota>>("api/tipomascotas");
+        cargando = false;
+    }
+
+    private async Task Eliminar(int id)
+    {
+        await repositorio.DeleteAsync($"api/tipomascotas/{id}");
+        tiposMascota = await repositorio.GetAsync<List<TipoMascota>>("api/tipomascotas");
+    }
+}

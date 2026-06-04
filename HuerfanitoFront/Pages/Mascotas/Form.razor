@@ -1,0 +1,211 @@
+﻿@page "/mascotas/nuevo"
+@page "/mascotas/editar/{Id:int}"
+@using HuerfanitoControlador.Entidades
+@using HuerfanitoFront.Services
+@inject IRepositorio repositorio
+@inject NavigationManager nav
+
+<PageTitle>@titulo</PageTitle>
+
+<div class="form-header">
+    <a href="/mascotas" class="back-link">
+        <i class="ti ti-arrow-left"></i> Mascotas
+    </a>
+    <h1>@titulo</h1>
+</div>
+
+<div class="form-card">
+    <EditForm Model="mascota" OnValidSubmit="Guardar">
+        <DataAnnotationsValidator />
+
+        <div class="fields-grid">
+
+            <div class="field">
+                <label>Nombre</label>
+                <InputText class="input" @bind-Value="mascota.Nombre" placeholder="Ej. Firulais" />
+                <ValidationMessage For="@(() => mascota.Nombre)" />
+            </div>
+
+            <div class="field">
+                <label>Edad (años)</label>
+                <InputNumber class="input" @bind-Value="mascota.Edad" placeholder="Ej. 3" />
+                <ValidationMessage For="@(() => mascota.Edad)" />
+            </div>
+
+            <div class="field">
+                <label>Tipo de mascota</label>
+                <InputSelect class="input" @bind-Value="mascota.TipoMascotaId">
+                    <option value="0">-- Selecciona un tipo --</option>
+                    @foreach (var tipo in tiposMascota)
+                    {
+                        <option value="@tipo.Id">@tipo.Nombre</option>
+                    }
+                </InputSelect>
+                <ValidationMessage For="@(() => mascota.TipoMascotaId)" />
+            </div>
+
+            <div class="field">
+                <label>Estado</label>
+                <InputSelect class="input" @bind-Value="mascota.Estado">
+                    <option value="Disponible">Disponible</option>
+                    <option value="En proceso">En proceso</option>
+                    <option value="Adoptado">Adoptado</option>
+                </InputSelect>
+                <ValidationMessage For="@(() => mascota.Estado)" />
+            </div>
+
+        </div>
+
+        <div class="form-actions">
+            <button type="submit" class="btn-primary">
+                <i class="ti ti-device-floppy"></i> Guardar
+            </button>
+            <a href="/mascotas" class="btn-cancel">Cancelar</a>
+        </div>
+
+    </EditForm>
+</div>
+
+<style>
+    .form-header {
+        margin-bottom: 1.5rem;
+    }
+
+    .back-link {
+        font-size: 13px;
+        color: #888;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin-bottom: 8px;
+    }
+
+        .back-link:hover {
+            color: #3730a3;
+        }
+
+    .form-header h1 {
+        font-size: 22px;
+        font-weight: 500;
+        margin: 0;
+    }
+
+    .form-card {
+        background: #fff;
+        border: 0.5px solid rgba(0,0,0,0.12);
+        border-radius: 12px;
+        padding: 1.75rem;
+        max-width: 560px;
+    }
+
+    .fields-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1.25rem;
+    }
+
+    .field {
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+    }
+
+        .field label {
+            font-size: 13px;
+            font-weight: 500;
+            color: #555;
+        }
+
+    .input {
+        width: 100%;
+        padding: 9px 12px;
+        border: 0.5px solid rgba(0,0,0,0.2);
+        border-radius: 8px;
+        font-size: 14px;
+        color: #1a1a1a;
+        background: #fff;
+        outline: none;
+        transition: border-color 0.15s;
+        appearance: auto;
+    }
+
+        .input:focus {
+            border-color: #3730a3;
+        }
+
+    .form-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 1.75rem;
+        padding-top: 1.25rem;
+        border-top: 0.5px solid rgba(0,0,0,0.08);
+    }
+
+    .btn-primary {
+        background: #3730a3;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 9px 20px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+    }
+
+        .btn-primary:hover {
+            background: #312e81;
+        }
+
+    .btn-cancel {
+        background: transparent;
+        border: 0.5px solid rgba(0,0,0,0.2);
+        border-radius: 8px;
+        padding: 9px 20px;
+        font-size: 14px;
+        color: #555;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+    }
+
+        .btn-cancel:hover {
+            background: #f4f4f4;
+            color: #1a1a1a;
+        }
+</style>
+
+@code {
+    [Parameter] public int? Id { get; set; }
+
+    private Mascota mascota = new() { Estado = "Disponible" };
+    private List<TipoMascota> tiposMascota = new();
+    private string titulo = "Nueva mascota";
+
+    protected override async Task OnInitializedAsync()
+    {
+        tiposMascota = await repositorio.GetAsync<List<TipoMascota>>("api/tipomascotas");
+    }
+
+    protected override async Task OnParametersSetAsync()
+    {
+        if (Id != null)
+        {
+            titulo = "Editar mascota";
+            mascota = await repositorio.GetByIdAsync<Mascota>("api/mascotas", Id.Value);
+        }
+    }
+
+    private async Task Guardar()
+    {
+        if (Id == null)
+            await repositorio.PostAsync("api/mascotas", mascota);
+        else
+            await repositorio.PutAsync($"api/mascotas/{mascota.Id}", mascota);
+
+        nav.NavigateTo("/mascotas");
+    }
+}

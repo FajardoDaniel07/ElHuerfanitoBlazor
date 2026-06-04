@@ -1,7 +1,165 @@
 ﻿@page "/"
 
-<PageTitle>Home</PageTitle>
+<PageTitle>El Huerfanito</PageTitle>
 
-<h1>Hello, world!</h1>
+<div class="hero">
+    <div class="hero-icon">
+        <i class="ti ti-paw"></i>
+    </div>
+    <h1>El Huerfanito</h1>
+    <p class="subtitle">Plataforma de gestión de mascotas en adopción</p>
+</div>
 
-Welcome to your new app.
+<div class="cards-grid">
+    <a href="/tiposmascotas" class="stat-card">
+        <div class="stat-icon">
+            <i class="ti ti-list"></i>
+        </div>
+        <div class="stat-info">
+            <span class="stat-label">Tipos de mascota</span>
+            <span class="stat-desc">Administra las categorías</span>
+        </div>
+        <i class="ti ti-arrow-right arrow"></i>
+    </a>
+
+    <a href="/mascotas" class="stat-card">
+        <div class="stat-icon">
+            <i class="ti ti-heart"></i>
+        </div>
+        <div class="stat-info">
+            <span class="stat-label">Mascotas</span>
+            <span class="stat-desc">Gestiona los animales</span>
+        </div>
+        <i class="ti ti-arrow-right arrow"></i>
+    </a>
+</div>
+
+<div class="info-banner">
+    <i class="ti ti-info-circle"></i>
+    <p>Cada mascota registrada tiene una mejor oportunidad de encontrar un hogar. ¡Gracias por tu labor!</p>
+</div>
+
+<style>
+    .hero {
+        text-align: center;
+        padding: 3rem 1rem 2.5rem;
+    }
+
+    .hero-icon {
+        width: 72px;
+        height: 72px;
+        background: #f0f0f0;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 1.25rem;
+    }
+
+        .hero-icon i {
+            font-size: 34px;
+            color: #1a1a1a;
+        }
+
+    .hero h1 {
+        font-size: 28px;
+        font-weight: 500;
+        margin: 0 0 0.5rem;
+        color: #1a1a1a;
+    }
+
+    .subtitle {
+        font-size: 15px;
+        color: #888;
+        margin: 0;
+    }
+
+    .cards-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+        background: #fff;
+        border: 0.5px solid rgba(0,0,0,0.12);
+        border-radius: 12px;
+        padding: 1.25rem 1.25rem;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        text-decoration: none;
+        color: #1a1a1a;
+        transition: background 0.15s;
+    }
+
+        .stat-card:hover {
+            background: #f7f7f5;
+            color: #1a1a1a;
+        }
+
+    .stat-icon {
+        width: 42px;
+        height: 42px;
+        background: #f4f4f4;
+        border-radius: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+
+        .stat-icon i {
+            font-size: 20px;
+            color: #1a1a1a;
+        }
+
+    .stat-info {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        flex: 1;
+    }
+
+    .stat-label {
+        font-size: 14px;
+        font-weight: 500;
+        color: #1a1a1a;
+    }
+
+    .stat-desc {
+        font-size: 12px;
+        color: #888;
+    }
+
+    .arrow {
+        font-size: 16px;
+        color: #bbb;
+    }
+
+    .info-banner {
+        background: #fff;
+        border: 0.5px solid rgba(0,0,0,0.1);
+        border-radius: 12px;
+        padding: 1rem 1.25rem;
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        margin-top: 0.5rem;
+    }
+
+        .info-banner i {
+            font-size: 18px;
+            color: #888;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .info-banner p {
+            font-size: 13px;
+            color: #666;
+            margin: 0;
+            line-height: 1.6;
+        }
+</style>

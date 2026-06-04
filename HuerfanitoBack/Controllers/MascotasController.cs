@@ -22,10 +22,13 @@ namespace HuerfanitoBack.Controllers
         }
 
         // GET: api/Mascotas
+
         [HttpGet]
         public async Task<ActionResult<IEnumerable<Mascota>>> GetMascotas()
         {
-            return await _context.Mascotas.ToListAsync();
+            return await _context.Mascotas
+                .Include(m => m.TipoMascota)
+                .ToListAsync();
         }
 
         // GET: api/Mascotas/5

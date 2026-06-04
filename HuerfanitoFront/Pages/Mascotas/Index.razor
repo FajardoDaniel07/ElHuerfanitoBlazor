@@ -1,0 +1,274 @@
+﻿@page "/mascotas"
+@using HuerfanitoControlador.Entidades
+@using HuerfanitoFront.Services
+@inject IRepositorio repositorio
+@inject NavigationManager nav
+
+<PageTitle>Mascotas</PageTitle>
+
+<div class="page-header">
+    <h1>Mascotas</h1>
+    <a href="/mascotas/nuevo" class="btn-primary">
+        <i class="ti ti-plus"></i> Nueva mascota
+    </a>
+</div>
+
+<div class="stats">
+    <div class="stat">
+        <div class="stat-num blue">@total</div>
+        <div class="stat-label">Total registradas</div>
+    </div>
+    <div class="stat">
+        <div class="stat-num green">@disponibles</div>
+        <div class="stat-label">Disponibles</div>
+    </div>
+    <div class="stat">
+        <div class="stat-num amber">@adoptadas</div>
+        <div class="stat-label">Adoptadas</div>
+    </div>
+</div>
+
+@if (cargando)
+{
+    <p class="loading-text">Cargando...</p>
+}
+else if (mascotas.Count == 0)
+{
+    <p class="empty-text">No hay mascotas registradas.</p>
+}
+else
+{
+    <div class="table-card">
+        <table>
+            <thead>
+                <tr>
+                    <th>Mascota</th>
+                    <th style="width:90px">Edad</th>
+                    <th style="width:150px">Estado</th>
+                    <th style="width:180px; text-align:right">Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var mascota in mascotas)
+                {
+                    <tr>
+                        <td>
+                            <div class="animal-cell">
+                                <div class="animal-avatar">
+                                    <i class="ti ti-paw"></i>
+                                </div>
+                                <div>
+                                    <div class="animal-name">@mascota.Nombre</div>
+                                    <div class="animal-tipo">@mascota.TipoMascota?.Nombre</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td>@mascota.Edad año(s)</td>
+                        <td>
+                            <span class="badge @GetBadgeClass(mascota.Estado)">
+                                @mascota.Estado
+                            </span>
+                        </td>
+                        <td>
+                            <div class="actions">
+                                <a href="/mascotas/editar/@mascota.Id" class="btn-edit">
+                                    <i class="ti ti-edit"></i> Editar
+                                </a>
+                                <button class="btn-delete" @onclick="() => Eliminar(mascota.Id)">
+                                    <i class="ti ti-trash"></i> Eliminar
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}
+
+<style>
+    .page-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 1.75rem;
+    }
+
+    .page-header h1 {
+        font-size: 22px;
+        font-weight: 500;
+        margin: 0;
+    }
+
+    .btn-primary {
+        background: #3730a3;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        padding: 9px 18px;
+        font-size: 14px;
+        font-weight: 500;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        text-decoration: none;
+    }
+
+    .btn-primary:hover { background: #312e81; color: #fff; }
+
+    .stats {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+        margin-bottom: 1.5rem;
+    }
+
+    .stat {
+        background: #fff;
+        border: 0.5px solid rgba(0,0,0,0.1);
+        border-radius: 10px;
+        padding: 14px 16px;
+    }
+
+    .stat-num {
+        font-size: 24px;
+        font-weight: 500;
+    }
+
+    .stat-num.blue { color: #3730a3; }
+    .stat-num.green { color: #166534; }
+    .stat-num.amber { color: #92400e; }
+
+    .stat-label {
+        font-size: 12px;
+        color: #888;
+        margin-top: 2px;
+    }
+
+    .table-card {
+        background: #fff;
+        border: 0.5px solid rgba(0,0,0,0.1);
+        border-radius: 12px;
+        overflow: hidden;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+
+    thead th {
+        padding: 11px 16px;
+        text-align: left;
+        font-size: 11px;
+        font-weight: 500;
+        color: #888;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        border-bottom: 0.5px solid rgba(0,0,0,0.08);
+        background: #f8f8ff;
+    }
+
+    tbody tr { border-bottom: 0.5px solid rgba(0,0,0,0.06); }
+    tbody tr:last-child { border-bottom: none; }
+    tbody tr:hover { background: #f8f8ff; }
+    tbody td { padding: 13px 16px; }
+
+    .animal-cell {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .animal-avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 8px;
+        background: #e0e7ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #3730a3;
+        font-size: 17px;
+        flex-shrink: 0;
+    }
+
+    .animal-name { font-weight: 500; font-size: 14px; }
+    .animal-tipo { font-size: 12px; color: #888; }
+
+    .badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 3px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 500;
+    }
+
+    .badge-green  { background: #dcfce7; color: #166534; }
+    .badge-blue   { background: #dbeafe; color: #1e40af; }
+    .badge-amber  { background: #fef3c7; color: #92400e; }
+    .badge-gray   { background: #f3f4f6; color: #374151; }
+
+    .actions { display: flex; gap: 6px; justify-content: flex-end; }
+
+    .btn-edit {
+        background: transparent;
+        border: 0.5px solid rgba(0,0,0,0.15);
+        border-radius: 7px;
+        padding: 5px 12px;
+        font-size: 12px;
+        cursor: pointer;
+        color: #1a1a1a;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .btn-edit:hover { background: #f0f0ff; border-color: #818cf8; color: #3730a3; }
+
+    .btn-delete {
+        background: transparent;
+        border: 0.5px solid rgba(220,53,69,0.3);
+        border-radius: 7px;
+        padding: 5px 12px;
+        font-size: 12px;
+        cursor: pointer;
+        color: #dc3545;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+    }
+
+    .btn-delete:hover { background: #fff0f0; }
+
+    .loading-text, .empty-text { color: #888; font-size: 14px; margin-top: 1rem; }
+</style>
+
+@code {
+    private List<Mascota> mascotas = new();
+    private bool cargando = true;
+
+    private int total => mascotas.Count;
+    private int disponibles => mascotas.Count(m => m.Estado == "Disponible");
+    private int adoptadas => mascotas.Count(m => m.Estado == "Adoptado");
+
+    protected override async Task OnInitializedAsync()
+    {
+        mascotas = await repositorio.GetAsync<List<Mascota>>("api/mascotas");
+        cargando = false;
+    }
+
+    private async Task Eliminar(int id)
+    {
+        await repositorio.DeleteAsync($"api/mascotas/{id}");
+        mascotas = await repositorio.GetAsync<List<Mascota>>("api/mascotas");
+    }
+
+    private string GetBadgeClass(string estado) => estado switch
+    {
+        "Disponible"  => "badge-green",
+        "En proceso"  => "badge-blue",
+        "Adoptado"    => "badge-amber",
+        _             => "badge-gray"
+    };
+}
